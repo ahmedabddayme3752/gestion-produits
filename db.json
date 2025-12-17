@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": "2",
+      "name": "Printer",
+      "price": "350",
+      "quantity": "0",
+      "selected": false,
+      "available": false
+    },
+    {
+      "id": "3",
+      "name": "book",
+      "price": "100000",
+      "quantity": 1,
+      "selected": false,
+      "available": false
+    },
+    {
+      "id": "4",
+      "name": "ahmed",
+      "price": 10000,
+      "quantity": 1,
+      "selected": true,
+      "available": false
+    },
+    {
+      "id": "5",
+      "name": "phone",
+      "price": 500,
+      "quantity": 3,
+      "selected": true,
+      "available": true
+    }
+  ]
+}

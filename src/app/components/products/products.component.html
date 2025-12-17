@@ -1,0 +1,71 @@
+<!-- Navbar avec boutons pour filtrer et ajouter des produits, ainsi qu'un champ de recherche --> 
+<nav class="navbar navbar-expand-sm bg-light navbar-light justify-content-center"> 
+    <ul class="navbar-nav"> 
+        <li class="nav-item"> 
+            <button (click)="onGetAllProducts()" class="btn-primary mx-2">All</button> 
+        </li> 
+        <li class="nav-item"> 
+       <button (click)="onGetSelectedProducts()" class="btn-primary mx-2">Selected</button> </li> 
+        <li class="nav-item"> 
+    <button (click)="onGetAvailableProducts()" class="btn-primary mx-2">Available</button> </li> 
+        <li class="nav-item"> 
+  <button (click)="onNewProduct()" class="btn-primary mx-2">New</button></li>  </ul> 
+    <!-- Formulaire de recherche avec validation Angular -->
+    <form #f="ngForm" (ngSubmit)="onSearch(f.value)" class="form-inline ml-auto d-flex align-items-center"> 
+        <!-- Champ de texte pour saisir le mot-clé de recherche -->
+        <div class="input-group">
+            <input ngModel name="keyword" type="text" class="form-control form-control-sm" 
+                placeholder="Search products"
+                (keyup)="onSearchInput(f.value)"
+                (input)="onSearchInput(f.value)"> 
+            <!-- Bouton pour lancer la recherche -->
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-sm btn-outline-info"> 
+                    <span class="fa fa-search"></span> 
+                </button>
+            </div>
+        </div>
+    </form> </nav> 
+<!-- Conteneur pour afficher la liste des produits --> 
+<div class="container mt-4"> 
+    <!-- Utilisation de l'opérateur async pour obtenir les produits en tant qu'objet observable --> 
+<!-- On utilise la directive ngSwitch pour afficher différents états de chargement -->  
+<ng-container *ngIf="(products$ | async) as result" [ngSwitch]="result.dataState"> 
+<!-- Cas de chargement des données --> 
+<ng-container *ngSwitchCase="DataStateEnum.LOADING"> 
+<div class="text-center my-3"> 
+<span class="spinner-border text-info"></span> Loading... 
+</div>  </ng-container> 
+<!-- Cas d'erreur de chargement des données --> 
+<ng-container *ngSwitchCase="DataStateEnum.ERROR"> 
+<div class="alert alert-danger text-center my-3"> 
+Error: {{ result.errorMessage }} 
+</div>  </ng-container> 
+<!-- Cas où les données sont chargées et disponibles --> 
+<ng-container *ngSwitchCase="DataStateEnum.LOADED"> 
+<!-- Tableau pour afficher les produits --> 
+<table class="table table-hover table-bordered"> 
+<thead class="thead-light">  <tr> 
+<th>ID</th>  <th>Name</th>   
+<th>Price</th> <th>Quantity</th> 
+<th>Selected</th>  <th>Available</th> 
+<th>Actions</th> </tr>  </thead> 
+<tbody> 
+<!-- Boucle pour afficher chaque produit dans le tableau --> 
+<tr *ngFor="let p of result.data"> 
+<td>{{ p.id }}</td>   <td>{{ p.name }}</td> 
+<td>{{ p.price | currency }}</td>                    
+<td>{{ p.quantity }}</td> 
+ <td>{{ p.selected ? 'Yes' : 'No' }}</td>  <td>{{ p.available ? 'Yes' : 'No' }}</td> 
+  <td><!-- Bouton pour sélectionner ou désélectionner un produit --> 
+  <button (click)="onSelect(p)" [ngClass]="{'btn-success': p.selected, 'btn-outline-success': 
+!p.selected}" class="btn btn-sm mx-1"> 
+    {{ p.selected ? 'Unselect' : 'Select' }}</button> 
+   <!-- Bouton pour supprimer un produit --> 
+<button (click)="onDelete(p)" class="btn btn-danger btn-sm mx-2"> 
+<span class="fa fa-trash-o"></span></button> 
+  <!-- Bouton pour modifier un produit --> 
+<button (click)="onEdit(p)" class="btn btn-primary btn-sm mx-2"> 
+  <span class="fa fa-edit"></span> 
+</button> </td>     </tr> 
+  </tbody>  </table></ng-container></ng-container></div> 

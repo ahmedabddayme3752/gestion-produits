@@ -1,0 +1,35 @@
+/* Styles pour la barre de recherche */
+.form-inline .input-group {
+    width: auto;
+    min-width: 250px;
+}
+
+.form-inline .input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.form-inline .input-group-append .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+}
+
+/* Espacement pour la navbar */
+.navbar {
+    padding: 0.75rem 1rem;
+}
+
+.navbar-nav {
+    align-items: center;
+}
+
+/* Alignement des boutons de filtre */
+.navbar-nav .nav-item {
+    margin-right: 0.5rem;
+}
+
+.navbar-nav .nav-item button {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
