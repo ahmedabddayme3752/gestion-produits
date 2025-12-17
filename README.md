@@ -2,9 +2,48 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.2.
 
-## Development server
+## Prerequisites
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Node.js + npm
+- Angular CLI (optional): `npm install -g @angular/cli`
+- JSON Server (for the backend API): `npm install -g json-server`
+
+## Install dependencies
+
+```bash
+cd /home/ahmed/Desktop/tp/gestion-produits
+npm install
+```
+
+## Run JSON Server (Backend API)
+
+Open **Terminal 1**:
+
+```bash
+cd /home/ahmed/Desktop/tp/gestion-produits
+json-server --watch db.json
+```
+
+Useful URLs:
+- API: `http://localhost:3000`
+- Products endpoint: `http://localhost:3000/products`
+
+## Development server (Angular Frontend)
+
+Open **Terminal 2**:
+
+```bash
+cd /home/ahmed/Desktop/tp/gestion-produits
+npm start
+```
+
+Then open:
+- App: `http://localhost:4200`
+
+Routes configured in this project:
+- `http://localhost:4200/products`
+- `http://localhost:4200/newProduct`
+- `http://localhost:4200/EditProduct/:id`
 
 ## Code scaffolding
 
